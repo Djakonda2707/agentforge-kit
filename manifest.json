@@ -1,0 +1,78 @@
+{
+  "name": "agentforge-kit",
+  "version": "0.1.0",
+  "purpose": "Deploy a Telegram-facing AI agent on Ubuntu VPS using Hermes Agent (Nous Research) as runtime and OpenRouter as LLM provider.",
+  "entrypoints": [
+    "00_READ_FIRST_FOR_LLM.md",
+    "install.sh",
+    "LLM_DEPLOY_PROMPT.md"
+  ],
+  "runtime": {
+    "agent": "hermes-agent",
+    "agent_source": "https://github.com/NousResearch/hermes-agent",
+    "llm_provider_default": "openrouter",
+    "llm_provider_premium": "nous-portal",
+    "premium_url": "https://portal.nousresearch.com/",
+    "premium_price_usd_monthly": 20,
+    "premium_includes_tools": ["web_search", "image_gen", "tts", "browser"],
+    "default_model": "nousresearch/hermes-3-llama-3.1-405b:free",
+    "default_model_is_free": true,
+    "paid_model_recommendations": {
+      "assistant": "nousresearch/hermes-3-llama-3.1-70b",
+      "coach": "nousresearch/hermes-3-llama-3.1-70b",
+      "copywriter": "anthropic/claude-sonnet-4.5",
+      "smm": "anthropic/claude-sonnet-4.5",
+      "consultant": "anthropic/claude-sonnet-4.5",
+      "sdr": "openai/gpt-4.1"
+    }
+  },
+  "required_user_secrets": [
+    "TELEGRAM_BOT_TOKEN",
+    "OPENROUTER_API_KEY"
+  ],
+  "available_profiles": [
+    "assistant",
+    "coach",
+    "copywriter",
+    "smm",
+    "consultant",
+    "sdr"
+  ],
+  "default_profile": "assistant",
+  "vps_requirements": {
+    "os": "Ubuntu 22.04+ or Debian 12+",
+    "arch": ["x86_64", "aarch64"],
+    "min_ram_gb": 2,
+    "recommended_ram_gb": 4,
+    "min_disk_gb": 20
+  },
+  "recommended_providers": [
+    {
+      "name": "DigitalOcean",
+      "url": "https://m.do.co/c/32644aab5fe6",
+      "audience": "international",
+      "min_plan_usd": 6,
+      "referral_bonus_for_user_usd": 200
+    },
+    {
+      "name": "Aeza",
+      "url": "https://aeza.ru/?ref=476105",
+      "audience": "russia_cis",
+      "min_plan_rub": 400,
+      "accepts_mir": true
+    }
+  ],
+  "security_defaults": {
+    "telegram_polling": true,
+    "inbound_ports_opened": [],
+    "docker_socket_mounted": false,
+    "config_env_chmod": "600",
+    "ssh_hardening_doc": "docs/08_ssh_hardening.md"
+  },
+  "install_paths": {
+    "hermes_home": "/root/.hermes",
+    "config_env": "/root/.hermes/config.env",
+    "profiles_dir": "/root/.hermes/profiles",
+    "systemd_unit": "/etc/systemd/system/hermes-agent.service"
+  }
+}

@@ -1,0 +1,27 @@
+enabled_skills:
+  - memory
+  - rag
+  - telegram
+  - analytics
+
+gateways:
+  - telegram
+
+rag:
+  knowledge_dir: ./knowledge
+  chunk_size: 512
+  top_k: 4
+  cite_sources: true
+
+memory:
+  retention: per_conversation
+  scope: per_user
+  pii_scrubbing: enabled
+
+escalation:
+  manager_handle: "{{MANAGER_TG}}"
+  triggers:
+    - user_asks_for_human
+    - complaint_detected
+    - rag_no_match
+    - confidence_below: 0.6

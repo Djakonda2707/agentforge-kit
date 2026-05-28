@@ -1,0 +1,15 @@
+enabled_skills:
+  - memory
+  - cron
+  - web_search
+  - web_extract
+  - reminder
+  - note_taking
+
+gateways:
+  - telegram
+
+memory:
+  retention: long_term
+  scope: per_user
+  summarization: enabled
