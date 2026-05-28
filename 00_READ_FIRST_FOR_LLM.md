@@ -18,7 +18,7 @@
 1. Подключиться к серверу по SSH (root@IP, пароль).
 2. Скачать и запустить установщик:
    ```bash
-   bash <(curl -fsSL https://agentforge.dev/install)
+   bash <(curl -fsSL https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/install.sh)
    ```
 3. Ввести по запросу: Telegram Bot Token, OpenRouter API Key, выбрать профиль (1-6).
 4. Дождаться запуска systemd-сервиса.

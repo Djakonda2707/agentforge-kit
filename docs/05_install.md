@@ -5,7 +5,7 @@
 В веб-консоли сервера от **root**:
 
 ```bash
-bash <(curl -fsSL https://agentforge.dev/install)
+bash <(curl -fsSL https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/install.sh)
 ```
 
 Дальше:
@@ -31,7 +31,7 @@ bash <(curl -fsSL https://agentforge.dev/install)
 9. systemctl enable --now hermes-agent
 ```
 
-Прозрачно. Скрипт открытый: https://github.com/agentforge/agentforge-kit/blob/main/install.sh — можешь читать перед запуском.
+Прозрачно. Скрипт открытый: https://github.com/Djakonda2707/agentforge-kit/blob/main/install.sh — можешь читать перед запуском.
 
 ## Неинтерактивный режим
 
@@ -41,7 +41,7 @@ bash <(curl -fsSL https://agentforge.dev/install)
 TG_TOKEN="123:ABC..." \
 OR_KEY="sk-or-v1-..." \
 PROFILE="assistant" \
-bash <(curl -fsSL https://agentforge.dev/install)
+bash <(curl -fsSL https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/install.sh)
 ```
 
 ## Ручная установка (если установщик не сработал)
@@ -55,7 +55,7 @@ curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scri
 # 2. Профиль
 PROFILE=assistant   # или coach, copywriter, smm, consultant, sdr
 mkdir -p /root/.hermes/profiles/$PROFILE
-curl -fsSL https://raw.githubusercontent.com/agentforge/agentforge-kit/main/profiles/$PROFILE/SOUL.md \
+curl -fsSL https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/profiles/$PROFILE/SOUL.md \
   -o /root/.hermes/profiles/$PROFILE/SOUL.md
 
 # 3. Секреты

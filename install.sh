@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # AgentForge — interactive installer for Hermes Agent Telegram bot
 # Usage (in VPS web console):
-#   bash <(curl -fsSL https://agentforge.dev/install)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/install.sh)
 #
 # Or with env vars (non-interactive):
-#   TG_TOKEN=... OR_KEY=... PROFILE=assistant bash <(curl -fsSL https://agentforge.dev/install)
+#   TG_TOKEN=... OR_KEY=... PROFILE=assistant bash <(curl -fsSL https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/install.sh)
 
 set -euo pipefail
 
@@ -154,7 +154,7 @@ HERMES_HOME="${HERMES_HOME:-/root/.hermes}"
 mkdir -p "$HERMES_HOME/profiles/$PROFILE"
 
 say "Загружаю профиль $PROFILE..."
-curl -fsSL "https://raw.githubusercontent.com/agentforge-ai/agentforge-kit/main/profiles/${PROFILE}/SOUL.md" \
+curl -fsSL "https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/profiles/${PROFILE}/SOUL.md" \
   -o "$HERMES_HOME/profiles/$PROFILE/SOUL.md" \
   || fail "Не смог скачать профиль $PROFILE"
 ok "Профиль $PROFILE загружен"
@@ -210,6 +210,6 @@ echo "  Перезапуск:  ${C}systemctl restart hermes-agent${R}"
 echo "  Профиль:     ${C}$HERMES_HOME/profiles/$PROFILE/SOUL.md${R}"
 echo ""
 echo "  Что-то сломалось? Скопируй промпт для Claude Code / Codex:"
-echo "  ${C}https://agentforge.dev/fix${R}"
+echo "  ${C}https://github.com/Djakonda2707/agentforge-kit/blob/main/LLM_DEPLOY_PROMPT.md${R}"
 echo ""
 hr

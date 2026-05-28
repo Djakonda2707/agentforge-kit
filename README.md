@@ -11,7 +11,7 @@
 В веб-консоли твоего VPS (DigitalOcean или Aeza) от root:
 
 ```bash
-bash <(curl -fsSL https://agentforge.dev/install)
+bash <(curl -fsSL https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/install.sh)
 ```
 
 Установщик спросит:
@@ -92,7 +92,7 @@ AgentForge Kit — это обёртка-конфигурация для опе�
 
 ## Купить установку под ключ
 
-Не хочется разбираться? Можем поставить за тебя по AnyDesk за 5 000 ₽: https://agentforge.dev/setup
+Не хочется разбираться? Можем поставить за тебя по AnyDesk за 5 000 ₽: https://agentforge-beta-pied.vercel.app#pricing
 
 ## Поддержка
 

@@ -26,7 +26,7 @@ OpenRouter API Key: ВАШ_OPENROUTER_КЛЮЧ
 1. Подключись по SSH.
 2. Проверь ОС: должна быть Ubuntu 22.04+ или Debian 12+.
 3. Запусти install.sh с env-переменными, чтобы не было интерактивности:
-   TG_TOKEN=... OR_KEY=... PROFILE=... bash <(curl -fsSL https://agentforge.dev/install)
+   TG_TOKEN=... OR_KEY=... PROFILE=... bash <(curl -fsSL https://raw.githubusercontent.com/Djakonda2707/agentforge-kit/main/install.sh)
 4. Если install.sh упал — собери факты (systemctl status, journalctl, getMe через Telegram API, проверь config.env без вывода секретов), почини, проверь заново.
 5. Убедись, что systemd-сервис hermes-agent активен и enabled.
 6. Проверь Telegram getMe для бота — выведи username бота.
